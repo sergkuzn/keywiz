@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace.dependencies]
+keywiz-core = { path = "crates/keywiz-core" }
+keywiz-platform = { path = "crates/keywiz-platform" }
+keywiz-ui = { path = "crates/keywiz-ui" }
+
+anyhow = "1.0.104"
+arboard = "3.7.0"
+clap = { version = "4.6.7", features = ["derive"] }
+directories = "6.0.0"
+eframe = "0.37.0"
+evdev = "0.13.2"
+nix = { version = "0.31.3", features = ["inotify", "socket"] }
+proptest = "1.12.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+signal-hook = "0.3.18"
+thiserror = "2.0.21"
+toml = "1.1.8"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+xkbcommon = "0.9.0"
+
+[workspace.lints.rust]
+# Unsafe code needs an explicit, reviewed `#[allow(unsafe_code)]` at the use site.
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+[profile.release]
+lto = "thin"
+strip = true

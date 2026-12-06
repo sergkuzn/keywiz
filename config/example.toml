@@ -1,0 +1,77 @@
+# keywiz configuration (default location: ~/.config/keywiz/config.toml)
+#
+# Hotkeys: modifiers (Ctrl, Alt, Shift, Super) joined with "+", then a key.
+# Keys are named by their position on a US keyboard: a-z, 0-9, F1-F12, Esc, Tab,
+# Space, Enter, Backspace, Insert, Delete, Home, End, PageUp, PageDown, Up, Down,
+# Left, Right, - = [ ] ; ' ` \ , . /
+# For safety every hotkey needs Ctrl, Alt or Super, or must be an F-/navigation key.
+#
+# Copy and paste use Ctrl+C / Ctrl+V. Terminals want Ctrl+Shift+C / Ctrl+Shift+V
+# (and Ctrl+Shift+C opens the inspector in browsers), so add `terminal = true` to
+# a binding to use those instead, e.g. a second hotkey for the same conversion.
+
+[general]
+# How symbols are typed: "clipboard" (paste with Ctrl+V) or "unicode-input"
+# (Ctrl+Shift+U, hex code, Space: GTK/IBus apps only, and a Latin layout must be active)
+insert_method = "clipboard"
+# With nothing selected, conversion hotkeys convert the last typed word instead
+convert_last_word_fallback = true
+
+# --- Symbols ---------------------------------------------------------------
+
+[[symbol]]
+hotkey = "Alt+a"
+text = "ä"
+
+[[symbol]]
+hotkey = "Alt+Shift+a"
+text = "Ä"
+
+[[symbol]]
+hotkey = "Alt+o"
+text = "ö"
+
+[[symbol]]
+hotkey = "Alt+Shift+o"
+text = "Ö"
+
+[[symbol]]
+hotkey = "Alt+u"
+text = "ü"
+
+[[symbol]]
+hotkey = "Alt+Shift+u"
+text = "Ü"
+
+[[symbol]]
+hotkey = "Alt+s"
+text = "ß"
+
+[[symbol]]
+hotkey = "Alt+e"
+text = "€"
+
+# --- Layout conversion -----------------------------------------------------
+# Layout names as in GNOME settings / gsettings ("us", "de", "ru", "de+nodeadkeys").
+# Two layouts: the direction is detected from the text. More: cycle in this order.
+
+[[convert]]
+hotkey = "Alt+End"
+layouts = ["us", "ru"]
+switch_layout = true
+
+[[convert]]
+hotkey = "Alt+Shift+End"
+layouts = ["us", "de", "ru"]
+switch_layout = true
+
+# The same conversion for terminals:
+# [[convert]]
+# hotkey = "Ctrl+Alt+End"
+# layouts = ["us", "ru"]
+# terminal = true
+
+# --- Case inversion --------------------------------------------------------
+
+[invert_case]
+hotkey = "Alt+Insert"

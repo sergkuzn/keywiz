@@ -1,0 +1,19 @@
+# Phase 0 spikes (PLAN.md). Throwaway code: its own workspace, not built by CI.
+[package]
+name = "keywiz-spikes"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "spike"
+path = "src/main.rs"
+
+[workspace]
+
+[dependencies]
+anyhow = "1.0.104"
+arboard = { version = "3.7.0", default-features = false, features = ["wayland-data-control"] }
+clap = { version = "4.6.7", features = ["derive"] }
+evdev = "0.13.2"
+wl-clipboard-rs = "0.9.3"

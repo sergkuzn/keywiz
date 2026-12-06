@@ -1,0 +1,15 @@
+# User agent (Phase 4).
+# Install: cp keywiz.service ~/.config/systemd/user/
+#          systemctl --user enable --now keywiz
+[Unit]
+Description=keywiz agent
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.cargo/bin/keywiz run
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

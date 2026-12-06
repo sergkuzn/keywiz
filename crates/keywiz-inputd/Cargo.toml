@@ -1,0 +1,20 @@
+[package]
+name = "keywiz-inputd"
+description = "Privileged keywiz input service: grabs keyboards, captures hotkeys, owns the virtual keyboard"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+anyhow.workspace = true
+clap.workspace = true
+evdev.workspace = true
+keywiz-core.workspace = true
+nix.workspace = true
+signal-hook.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

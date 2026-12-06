@@ -1,0 +1,20 @@
+[package]
+name = "keywiz"
+description = "keywiz agent: runs actions for hotkeys, opens the settings UI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+directories.workspace = true
+keywiz-core.workspace = true
+keywiz-platform.workspace = true
+keywiz-ui.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true
